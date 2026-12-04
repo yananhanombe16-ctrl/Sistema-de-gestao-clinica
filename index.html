@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sistema de Gestão Clínica</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f7f6;--panel:#fff;--ink:#14302e;--mut:#5b7370;--line:#d9e4e2;--pri:#0f766e;--tint:#e1f1ee;--side:#0b3b38;--sink:#d4ebe8;--warn:#b45309;--bad:#b91c1c;--ok:#15803d;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1918;--panel:#142523;--ink:#e3f0ee;--mut:#8fb0ab;--line:#264340;--pri:#2dd4bf;--tint:#173735;--side:#07201f;--sink:#bfe0dc;--warn:#f59e0b;--bad:#f87171;--ok:#4ade80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1918;--panel:#142523;--ink:#e3f0ee;--mut:#8fb0ab;--line:#264340;--pri:#2dd4bf;--tint:#173735;--side:#07201f;--sink:#bfe0dc;--warn:#f59e0b;--bad:#f87171;--ok:#4ade80;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Public Sans',system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.sh{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+aside{background:var(--side);color:var(--sink);padding:20px 14px;display:flex;flex-direction:column;gap:20px;position:sticky;top:0;height:100vh}
+.br b{display:block;font-size:20px;color:#fff;letter-spacing:-.01em}.br span{font-size:13px;opacity:.75}
+nav{display:flex;flex-direction:column;gap:2px;flex:1}
+nav button{background:none;border:0;color:inherit;text-align:left;padding:9px 12px;border-radius:8px;cursor:pointer}
+nav button:hover{background:#ffffff14}nav button.on{background:#ffffff24;color:#fff;font-weight:600}
+.us{font-size:13px;display:flex;flex-direction:column;gap:2px}.us b{color:#fff}
+main{padding:28px clamp(16px,3vw,40px);max-width:1100px;width:100%}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.02em}h2{font-size:17px;margin:26px 0 10px}
+.sub{color:var(--mut);margin:0 0 20px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.bar input{flex:1;min-width:180px}
+input,select,textarea{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 11px;width:100%}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--pri);outline-offset:1px}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer;white-space:nowrap}
+:root[data-theme="dark"] .btn{color:#04201d}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#04201d}}
+.ghost{background:none;border:1px solid var(--line);color:inherit;border-radius:8px;padding:6px 11px;cursor:pointer}
+aside .ghost{border-color:#ffffff40;margin-top:8px}
+.sm{padding:4px 9px;font-size:13px}
+.tw{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;color:var(--mut);font-weight:600}tr:last-child td{border-bottom:0}
+td.ac{display:flex;gap:6px;flex-wrap:wrap}
+.empty{padding:28px;text-align:center;color:var(--mut)}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.card span{color:var(--mut);font-size:13px}.card b{display:block;font-size:30px;letter-spacing:-.02em}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12.5px;font-weight:600;background:var(--tint);color:var(--pri)}
+.tag.w{color:var(--warn);background:#f59e0b22}.tag.b{color:var(--bad);background:#ef444422}.tag.o{color:var(--ok);background:#22c55e22}
+.ov{position:fixed;inset:0;background:#000a;display:flex;align-items:flex-start;justify-content:center;padding:5vh 12px;overflow:auto;z-index:9}
+.md{background:var(--panel);border-radius:12px;padding:22px;width:100%;max-width:520px}
+.md h3{margin:0 0 4px;font-size:19px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.rx{display:grid;grid-template-columns:1fr 90px;gap:8px;margin-bottom:8px}
+.err{color:var(--bad);font-size:13.5px;min-height:20px;margin:10px 0 0}
+.fo{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.lg{display:grid;place-items:center;min-height:100vh;padding:16px}
+.lg form{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px;width:100%;max-width:380px}
+.lg h1{font-size:24px}.hint{font-size:13px;color:var(--mut);margin-top:16px;line-height:1.7}
+@media (max-width:760px){.sh{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px}nav{flex-direction:row;flex-wrap:wrap;flex:1 1 100%;order:3}.us{margin-left:auto;text-align:right}.g2{grid-template-columns:1fr}}
+@media print{body *{visibility:hidden}.print,.print *{visibility:visible}.print{position:absolute;left:0;top:0;width:100%;color:#000}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const K='sgc_v1',SK='sgc_user';
+const ROLES={admin:'Administrador',recepcao:'Recepcionista',medico:'Médico',farmacia:'Farmacêutico'};
+const NAV={admin:['painel','pacientes','consultas','factura','farmacia','relatorios','admin'],recepcao:['painel','pacientes','consultas','factura'],medico:['painel','pacientes','consultas'],farmacia:['painel','farmacia']};
+const LBL={painel:'Painel',pacientes:'Pacientes',consultas:'Consultas',factura:'Facturação',farmacia:'Farmácia',relatorios:'Relatórios',admin:'Utilizadores'};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const today=()=>new Date().toISOString().slice(0,10);
+const df=d=>d?d.split('-').reverse().join('/'):'';
+const mt=n=>(Number(n)||0).toLocaleString('pt-PT',{minimumFractionDigits:2,maximumFractionDigits:2})+' MT';
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function seed(){return{users:[{id:'u1',nome:'Administrador',user:'admin',pass:'admin123',perfil:'admin'},{id:'u2',nome:'Recepção',user:'recepcao',pass:'recep123',perfil:'recepcao'},{id:'u3',nome:'Dr. Médico Exemplo',user:'medico',pass:'medico123',perfil:'medico',esp:'Clínica geral'},{id:'u4',nome:'Farmácia',user:'farmacia',pass:'farm123',perfil:'farmacia'}],pacientes:[],consultas:[],facturas:[],log:[],meds:[{id:'m1',nome:'Paracetamol',dos:'500 mg',qtd:200,min:50},{id:'m2',nome:'Amoxicilina',dos:'500 mg',qtd:80,min:30},{id:'m3',nome:'Artemeter/Lumefantrina',dos:'20/120 mg',qtd:60,min:20},{id:'m4',nome:'Sais de reidratação oral',dos:'sobre',qtd:100,min:30}]}}
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S)S=seed();
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+let me=null,v='painel',modal='';
+try{me=S.users.find(u=>u.id===sessionStorage.getItem(SK))||null}catch(e){}
+const lg=a=>{S.log.unshift({t:new Date().toLocaleString('pt-PT'),u:me?me.nome:'—',a});S.log=S.log.slice(0,60)};
+const pac=id=>S.pacientes.find(p=>p.id===id)||{nome:'(removido)'};
+const usr=id=>S.users.find(u=>u.id===id)||{nome:'(removido)'};
+const med=id=>S.meds.find(m=>m.id===id)||{nome:'(removido)',dos:''};
+const pago=f=>f.pagos.reduce((s,p)=>s+p.v,0);
+const fest=f=>f.anulada?'Anulada':pago(f)>=f.valor?'Paga':pago(f)>0?'Parcialmente paga':'Emitida';
+const cls={'Agendada':'','Confirmada':'','Em atendimento':'w','Concluída':'o','Cancelada':'b','Faltou':'b','Emitida':'','Parcialmente paga':'w','Paga':'o','Anulada':'b'};
+const tag=e=>`<span class="tag ${cls[e]||''}">${e}</span>`;
+const opt=(a,s)=>a.map(([x,l])=>`<option value="${esc(x)}" ${x===s?'selected':''}>${esc(l)}</option>`).join('');
+const isMed=()=>me.perfil==='medico'||me.perfil==='admin';
+const isRec=()=>me.perfil==='recepcao'||me.perfil==='admin';
+
+function render(){
+  document.getElementById('app').innerHTML=(me?shell():login())+modal;
+}
+function login(){return `<div class="lg"><form data-f="login"><h1>Sistema de Gestão Clínica</h1><p class="sub">Entre com a sua conta.</p><label>Utilizador</label><input name="user" required autocomplete="username"><label>Palavra-passe</label><input name="pass" type="password" required autocomplete="current-password"><p class="err" id="err"></p><button class="btn" style="width:100%">Entrar</button><p class="hint">Contas de demonstração:<br>admin / admin123 · recepcao / recep123<br>medico / medico123 · farmacia / farm123</p></form></div>`}
+function shell(){return `<div class="sh"><aside><div class="br"><b>Clínica</b><span>Gestão clínica</span></div><nav>${NAV[me.perfil].map(n=>`<button data-a="nav" data-id="${n}" class="${v===n?'on':''}">${LBL[n]}</button>`).join('')}</nav><div class="us"><b>${esc(me.nome)}</b><span>${ROLES[me.perfil]}</span><button class="ghost" data-a="out">Sair</button></div></aside><main>${view()}</main></div>`}
+function view(){return {painel,pacientes,consultas,factura,farmacia,relatorios,admin}[v]()}
+const head=(t,s)=>`<h1>${t}</h1><p class="sub">${s}</p>`;
+const table=(cols,rows,empty)=>rows.length?`<div class="tw"><table><thead><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`:`<div class="tw"><div class="empty">${empty}</div></div>`;
+const search=btn=>`<div class="bar"><input placeholder="Pesquisar…" data-search aria-label="Pesquisar">${btn||''}</div>`;
+
+function painel(){
+  const h=today(),cs=S.consultas.filter(c=>c.data===h&&(me.perfil!=='medico'||c.mid===me.id)).sort((a,b)=>a.hora.localeCompare(b.hora));
+  const rec=S.facturas.flatMap(f=>f.pagos).filter(p=>p.d===h).reduce((s,p)=>s+p.v,0);
+  return head('Painel','Resumo do dia '+df(h))+`<div class="st"><div class="card"><span>Consultas hoje</span><b>${cs.length}</b></div><div class="card"><span>Pacientes em espera</span><b>${cs.filter(c=>c.estado==='Confirmada'||c.estado==='Em atendimento').length}</b></div><div class="card"><span>Medicamentos com stock baixo</span><b>${S.meds.filter(m=>m.qtd<=m.min).length}</b></div><div class="card"><span>Receita do dia</span><b style="font-size:22px">${mt(rec)}</b></div></div><h2>Agenda de hoje</h2>`+table(['Hora','Paciente','Médico','Estado',''],cs.map(c=>`<tr><td>${c.hora}</td><td>${esc(pac(c.pid).nome)}</td><td>${esc(usr(c.mid).nome)}</td><td>${tag(c.estado)}</td><td class="ac">${cact(c)}</td></tr>`),'Sem consultas marcadas para hoje.');
+}
+function pacientes(){
+  return head('Pacientes','Registo e historial dos pacientes.')+search(isRec()?'<button class="btn" data-a="novoP">Novo paciente</button>':'')+table(['Nome','Nascimento','Sexo','Contacto',''],S.pacientes.map(p=>`<tr data-s="${esc((p.nome+p.tel).toLowerCase())}"><td><b>${esc(p.nome)}</b></td><td>${df(p.nasc)}</td><td>${esc(p.sexo)}</td><td>${esc(p.tel)}</td><td class="ac"><button class="ghost sm" data-a="histP" data-id="${p.id}">Historial</button>${isRec()?`<button class="ghost sm" data-a="editP" data-id="${p.id}">Editar</button>`:''}</td></tr>`),'Ainda não há pacientes registados.');
+}
+function cact(c){
+  const b=(a,t)=>`<button class="ghost sm" data-a="${a}" data-id="${c.id}">${t}</button>`;let h='';
+  if(c.estado==='Agendada'&&isRec())h+=b('cOk','Confirmar')+b('cCan','Cancelar');
+  if(c.estado==='Confirmada'){if(isMed()&&(me.perfil==='admin'||c.mid===me.id))h+=b('cIni','Iniciar');if(isRec())h+=b('cFal','Faltou')+b('cCan','Cancelar')}
+  if(c.estado==='Em atendimento'&&isMed()&&(me.perfil==='admin'||c.mid===me.id))h+=b('cReg','Registar consulta');
+  if(c.estado==='Concluída'){h+=b('cVer','Ver processo');if(isRec()&&!c.fid)h+=b('cFat','Emitir factura')}
+  return h;
+}
+function consultas(){
+  const l=S.consultas.filter(c=>me.perfil!=='medico'||c.mid===me.id).sort((a,b)=>(b.data+b.hora).localeCompare(a.data+a.hora));
+  return head('Consultas','Agenda, atendimento e processo clínico.')+search(isRec()?'<button class="btn" data-a="novaC">Marcar consulta</button>':'')+table(['Data','Paciente','Médico','Motivo','Estado',''],l.map(c=>`<tr data-s="${esc((pac(c.pid).nome+usr(c.mid).nome+c.estado).toLowerCase())}"><td>${df(c.data)} ${c.hora}</td><td>${esc(pac(c.pid).nome)}</td><td>${esc(usr(c.mid).nome)}</td><td>${esc(c.motivo)}</td><td>${tag(c.estado)}</td><td class="ac">${cact(c)}</td></tr>`),'Ainda não há consultas marcadas.');
+}
+function factura(){
+  return head('Facturação','Facturas e pagamentos.')+search()+table(['Nº','Paciente','Valor','Pago','Estado',''],S.facturas.slice().reverse().map(f=>{const c=S.consultas.find(x=>x.id===f.cid)||{},e=fest(f);return `<tr data-s="${esc((f.num+pac(c.pid).nome+e).toLowerCase())}"><td>${f.num}</td><td>${esc(pac(c.pid).nome)}</td><td>${mt(f.valor)}</td><td>${mt(pago(f))}</td><td>${tag(e)}</td><td class="ac">${e==='Emitida'||e==='Parcialmente paga'?`<button class="ghost sm" data-a="pagar" data-id="${f.id}">Registar pagamento</button>`:''}${e==='Emitida'?`<button class="ghost sm" data-a="anular" data-id="${f.id}">Anular</button>`:''}</td></tr>`}),'Ainda não há facturas. Emita uma a partir de uma consulta concluída.');
+}
+function farmacia(){
+  const w=me.perfil==='farmacia'||me.perfil==='admin';
+  return head('Farmácia','Controlo de stock de medicamentos.')+search(w?'<button class="btn" data-a="novoM">Novo medicamento</button>':'')+table(['Medicamento','Dosagem','Stock','Estado',''],S.meds.map(m=>`<tr data-s="${esc(m.nome.toLowerCase())}"><td><b>${esc(m.nome)}</b></td><td>${esc(m.dos)}</td><td>${m.qtd}</td><td>${m.qtd<=m.min?'<span class="tag b">Stock baixo</span>':'<span class="tag o">Normal</span>'}</td><td class="ac">${w?`<button class="ghost sm" data-a="estoque" data-id="${m.id}">Dar entrada</button>`:''}</td></tr>`),'Sem medicamentos registados.');
+}
+function relatorios(){
+  const cnt=k=>S.consultas.reduce((o,c)=>(o[c[k]]=(o[c[k]]||0)+1,o),{});
+  const es=cnt('estado'),md=cnt('mid'),fac=S.facturas.filter(f=>!f.anulada),tot=fac.reduce((s,f)=>s+f.valor,0),rec=fac.reduce((s,f)=>s+pago(f),0);
+  const rx={};S.consultas.forEach(c=>(c.rx||[]).forEach(r=>rx[r.m]=(rx[r.m]||0)+r.q));
+  return head('Relatórios','Resumo geral da clínica.')+`<div class="bar"><button class="ghost" onclick="window.print()">Imprimir</button></div><div class="print"><div class="st"><div class="card"><span>Pacientes</span><b>${S.pacientes.length}</b></div><div class="card"><span>Consultas</span><b>${S.consultas.length}</b></div><div class="card"><span>Facturado</span><b style="font-size:22px">${mt(tot)}</b></div><div class="card"><span>Recebido</span><b style="font-size:22px">${mt(rec)}</b></div></div><h2>Consultas por estado</h2>`+table(['Estado','Total'],Object.keys(es).map(k=>`<tr><td>${k}</td><td>${es[k]}</td></tr>`),'Sem dados.')+`<h2>Consultas por médico</h2>`+table(['Médico','Total'],Object.keys(md).map(k=>`<tr><td>${esc(usr(k).nome)}</td><td>${md[k]}</td></tr>`),'Sem dados.')+`<h2>Medicamentos prescritos</h2>`+table(['Medicamento','Unidades'],Object.keys(rx).map(k=>`<tr><td>${esc(med(k).nome)}</td><td>${rx[k]}</td></tr>`),'Sem prescrições.')+`</div>`;
+}
+function admin(){
+  return head('Utilizadores','Contas, perfis de acesso e registo de acções.')+`<div class="bar"><button class="btn" data-a="novoU">Novo utilizador</button></div>`+table(['Nome','Utilizador','Perfil',''],S.users.map(u=>`<tr><td>${esc(u.nome)}</td><td>${esc(u.user)}</td><td>${ROLES[u.perfil]}</td><td class="ac">${u.id!==me.id?`<button class="ghost sm" data-a="delU" data-id="${u.id}">Remover</button>`:''}</td></tr>`),'')+`<h2>Registo de acções</h2>`+table(['Data','Utilizador','Acção'],S.log.slice(0,30).map(l=>`<tr><td>${l.t}</td><td>${esc(l.u)}</td><td>${esc(l.a)}</td></tr>`),'Ainda sem acções registadas.');
+}
+
+const mod=(t,b)=>`<div class="ov" data-a="ovl"><div class="md"><h3>${t}</h3>${b}</div></div>`;
+const foot=(ok)=>`<p class="err" id="err"></p><div class="fo"><button type="button" class="ghost" data-a="close">Cancelar</button><button class="btn">${ok}</button></div>`;
+function fPac(p){p=p||{};return mod(p.id?'Editar paciente':'Novo paciente',`<form data-f="pac"><input type="hidden" name="id" value="${p.id||''}"><label>Nome completo</label><input name="nome" required value="${esc(p.nome)}"><div class="g2"><div><label>Data de nascimento</label><input type="date" name="nasc" required value="${p.nasc||''}"></div><div><label>Sexo</label><select name="sexo">${opt([['Feminino','Feminino'],['Masculino','Masculino']],p.sexo)}</select></div></div><label>Contacto</label><input name="tel" value="${esc(p.tel)}"><label>Endereço</label><input name="end" value="${esc(p.end)}">${foot('Guardar paciente')}</form>`)}
+function fCon(){
+  return mod('Marcar consulta',`<form data-f="con"><label>Paciente</label><select name="pid" required><option value="">Escolher…</option>${opt(S.pacientes.map(p=>[p.id,p.nome]))}</select><label>Médico</label><select name="mid" required>${opt(S.users.filter(u=>u.perfil==='medico').map(u=>[u.id,u.nome+(u.esp?' – '+u.esp:'')]))}</select><div class="g2"><div><label>Data</label><input type="date" name="data" min="${today()}" required></div><div><label>Hora</label><input type="time" name="hora" required></div></div><label>Motivo</label><input name="motivo" required>${foot('Marcar consulta')}</form>`);
+}
+function rxRow(){return `<div class="rx"><select name="rm">${opt(S.meds.map(m=>[m.id,`${m.nome} ${m.dos} (stock ${m.qtd})`]))}</select><input type="number" name="rq" min="1" value="1" aria-label="Quantidade"></div>`}
+function fReg(c){return mod('Registar consulta – '+esc(pac(c.pid).nome),`<form data-f="reg"><input type="hidden" name="id" value="${c.id}"><label>Diagnóstico</label><input name="diag" required><label>Observações</label><textarea name="obs" rows="3"></textarea><label>Prescrição (opcional)</label><div id="rxs"></div><button type="button" class="ghost sm" data-a="addrx">Adicionar medicamento</button>${foot('Guardar e concluir')}</form>`)}
+function fVer(c){
+  const p=pac(c.pid);
+  return mod('Processo clínico',`<div class="print"><p><b>${esc(p.nome)}</b> · ${df(c.data)} ${c.hora}<br>Médico: ${esc(usr(c.mid).nome)}</p><p><b>Motivo:</b> ${esc(c.motivo)}<br><b>Diagnóstico:</b> ${esc(c.diag)}<br><b>Observações:</b> ${esc(c.obs||'—')}</p><p><b>Receita médica</b></p>${(c.rx||[]).length?'<ul>'+c.rx.map(r=>`<li>${esc(med(r.m).nome)} ${esc(med(r.m).dos)} – ${r.q} unid.</li>`).join('')+'</ul>':'<p>Sem medicamentos prescritos.</p>'}</div><div class="fo"><button class="ghost" data-a="close">Fechar</button><button class="btn" onclick="window.print()">Imprimir receita</button></div>`);
+}
+const fSimple=(f,t,body,ok)=>mod(t,`<form data-f="${f}">${body}${foot(ok)}</form>`);
+
+const set=(c,e,m)=>{c.estado=e;lg(m+': '+pac(c.pid).nome)};
+function act(a,id,b){
+  const c=S.consultas.find(x=>x.id===id);
+  switch(a){
+    case 'nav':v=id;break;
+    case 'out':me=null;try{sessionStorage.removeItem(SK)}catch(e){}break;
+    case 'close':modal='';break;
+    case 'novoP':modal=fPac();break;
+    case 'editP':modal=fPac(S.pacientes.find(p=>p.id===id));break;
+    case 'histP':{const l=S.consultas.filter(x=>x.pid===id).sort((a,b)=>(b.data+b.hora).localeCompare(a.data+a.hora));modal=mod('Historial – '+esc(pac(id).nome),(l.length?l.map(x=>`<p><b>${df(x.data)}</b> · ${esc(usr(x.mid).nome)} ${tag(x.estado)}<br>${esc(x.motivo)}${x.diag?'<br>Diagnóstico: '+esc(x.diag):''}</p>`).join(''):'<p class="empty">Sem consultas.</p>')+'<div class="fo"><button class="ghost" data-a="close">Fechar</button></div>');break}
+    case 'novaC':if(!S.pacientes.length){alert('Registe primeiro um paciente.');return}modal=fCon();break;
+    case 'cOk':set(c,'Confirmada','Consulta confirmada');break;
+    case 'cIni':set(c,'Em atendimento','Atendimento iniciado');break;
+    case 'cCan':if(!confirm('Cancelar esta consulta?'))return;set(c,'Cancelada','Consulta cancelada');break;
+    case 'cFal':set(c,'Faltou','Paciente faltou');break;
+    case 'cReg':modal=fReg(c);break;
+    case 'cVer':modal=fVer(c);break;
+    case 'cFat':modal=fSimple('fat','Emitir factura','<input type="hidden" name="id" value="'+id+'"><label>Valor da consulta (MT)</label><input type="number" name="valor" min="1" step="0.01" required>','Emitir factura');break;
+    case 'pagar':{const f=S.facturas.find(x=>x.id===id);modal=fSimple('pag','Registar pagamento — '+f.num,`<input type="hidden" name="id" value="${id}"><p class="sub">Em dívida: ${mt(f.valor-pago(f))}</p><label>Valor (MT)</label><input type="number" name="valor" min="0.01" step="0.01" value="${f.valor-pago(f)}" required><label>Método</label><select name="metodo">${opt(['Numerário','M-Pesa','e-Mola','Cartão'].map(x=>[x,x]))}</select>`,'Registar pagamento');break}
+    case 'anular':if(!confirm('Anular esta factura?'))return;{const f=S.facturas.find(x=>x.id===id);f.anulada=true;lg('Factura anulada: '+f.num)}break;
+    case 'novoM':modal=fSimple('med','Novo medicamento','<label>Nome</label><input name="nome" required><div class="g2"><div><label>Dosagem</label><input name="dos"></div><div><label>Stock inicial</label><input type="number" name="qtd" min="0" value="0" required></div></div><label>Alertar quando o stock for igual ou inferior a</label><input type="number" name="min" min="0" value="10" required>','Guardar medicamento');break;
+    case 'estoque':modal=fSimple('est','Dar entrada — '+esc(med(id).nome),`<input type="hidden" name="id" value="${id}"><label>Quantidade a acrescentar</label><input type="number" name="qtd" min="1" required>`,'Registar entrada');break;
+    case 'novoU':modal=fSimple('usr','Novo utilizador','<label>Nome</label><input name="nome" required><div class="g2"><div><label>Utilizador</label><input name="user" required></div><div><label>Palavra-passe</label><input name="pass" required minlength="6"></div></div><label>Perfil</label><select name="perfil">'+opt(Object.keys(ROLES).map(k=>[k,ROLES[k]]))+'</select><label>Especialidade (médicos)</label><input name="esp">','Criar utilizador');break;
+    case 'delU':if(!confirm('Remover este utilizador?'))return;S.users=S.users.filter(u=>u.id!==id);lg('Utilizador removido');break;
+    case 'addrx':document.getElementById('rxs').insertAdjacentHTML('beforeend',rxRow());return;
+    default:return;
+  }
+  save();render();
+}
+const err=t=>{const e=document.getElementById('err');if(e)e.textContent=t};
+function submit(f,o,d){
+  switch(f){
+    case 'login':{const u=S.users.find(x=>x.user===o.user.trim()&&x.pass===o.pass);if(!u)return err('Utilizador ou palavra-passe incorrectos.');me=u;try{sessionStorage.setItem(SK,u.id)}catch(e){}v='painel';lg('Entrou no sistema');break}
+    case 'pac':{const x={nome:o.nome.trim(),nasc:o.nasc,sexo:o.sexo,tel:o.tel,end:o.end};if(o.id)Object.assign(S.pacientes.find(p=>p.id===o.id),x);else S.pacientes.push({id:uid(),...x});lg('Paciente guardado: '+x.nome);break}
+    case 'con':{if(S.consultas.some(c=>c.mid===o.mid&&c.data===o.data&&c.hora===o.hora&&c.estado!=='Cancelada'))return err('Este médico já tem uma consulta nesse dia e hora. Escolha outro horário.');S.consultas.push({id:uid(),pid:o.pid,mid:o.mid,data:o.data,hora:o.hora,motivo:o.motivo,estado:'Agendada',rx:[]});lg('Consulta marcada: '+pac(o.pid).nome);break}
+    case 'reg':{const c=S.consultas.find(x=>x.id===o.id),ms=d.getAll('rm'),qs=d.getAll('rq'),tot={},rx=[];
+      ms.forEach((m,i)=>{const q=parseInt(qs[i])||0;if(q>0){tot[m]=(tot[m]||0)+q}});
+      for(const m in tot){if(tot[m]>med(m).qtd)return err('Stock insuficiente de '+med(m).nome+' (disponível: '+med(m).qtd+').');rx.push({m,q:tot[m]})}
+      rx.forEach(r=>med(r.m).qtd-=r.q);c.diag=o.diag.trim();c.obs=o.obs;c.rx=rx;set(c,'Concluída','Consulta concluída');break}
+    case 'fat':{const c=S.consultas.find(x=>x.id===o.id),fid=uid();S.facturas.push({id:fid,num:'F'+String(S.facturas.length+1).padStart(4,'0'),cid:c.id,valor:+o.valor,pagos:[],anulada:false});c.fid=fid;lg('Factura emitida: '+pac(c.pid).nome);break}
+    case 'pag':{const fa=S.facturas.find(x=>x.id===o.id),val=+o.valor;if(val<=0||val>fa.valor-pago(fa)+0.001)return err('O valor deve ser maior que zero e não pode exceder a dívida.');fa.pagos.push({v:val,m:o.metodo,d:today()});lg('Pagamento registado: '+fa.num);break}
+    case 'med':S.meds.push({id:uid(),nome:o.nome.trim(),dos:o.dos,qtd:+o.qtd,min:+o.min});lg('Medicamento criado: '+o.nome);break;
+    case 'est':med(o.id).qtd+=+o.qtd;lg('Entrada de stock: '+med(o.id).nome);break;
+    case 'usr':if(S.users.some(u=>u.user===o.user.trim()))return err('Este nome de utilizador já existe.');S.users.push({id:uid(),nome:o.nome.trim(),user:o.user.trim(),pass:o.pass,perfil:o.perfil,esp:o.esp});lg('Utilizador criado: '+o.user);break;
+  }
+  modal='';save();render();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;if(b.dataset.a==='ovl'){if(e.target!==b)return;modal='';render();return}act(b.dataset.a,b.dataset.id,b)});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,d=new FormData(f);submit(f.dataset.f,Object.fromEntries(d),d)});
+document.addEventListener('input',e=>{if(!e.target.hasAttribute('data-search'))return;const q=e.target.value.toLowerCase();document.querySelectorAll('tr[data-s]').forEach(r=>r.hidden=!r.dataset.s.includes(q))});
+new MutationObserver(()=>{const r=document.getElementById('rxs');if(r&&!r.children.length&&S.meds.length)r.innerHTML=rxRow()}).observe(document.getElementById('app'),{childList:true,subtree:true});
+render();
+</script>
+</body>
+</html>
